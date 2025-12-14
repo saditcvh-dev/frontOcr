@@ -10,12 +10,14 @@ import { PdfService,
   SearchResult 
 } from './pdf-ocr.service';
 import Swal from 'sweetalert2';
+import { provideAnimations } from '@angular/platform-browser/animations';
 
 @Component({
   selector: 'app-root',
   imports: [ NgxSpinnerModule,CommonModule,FormsModule],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
+
 })
 export class App {
   // Estados para diferentes secciones
