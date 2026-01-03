@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 export interface PDFUploadResponse {
@@ -21,6 +21,8 @@ export interface SearchResult {
   line: number;
   position: number;
   context: string;
+  snippet?: string;
+  score?: number;
 }
 
 export interface SearchResponse {
@@ -46,6 +48,47 @@ export interface PDFListItem {
   filename: string;
   pages: number;
   size: number;
+  // campos adicionales devueltos por el backend
+  size_bytes?: number;
+  size_mb?: number;
+  status?: string;
+  progress?: number;
+  task_id?: string;
+  upload_time?: number;
+  created_at?: string | Date;
+  completed_at?: string | Date;
+  extracted_text_path?: string;
+  used_ocr?: boolean;
+  error?: string | null;
+}
+
+export interface PDFListResponse {
+  total: number;
+  by_status: {
+    completed: number;
+    processing: number;
+    pending: number;
+    failed: number;
+  };
+  pdfs: Array<Partial<PDFListItem> & { id: string; filename: string }>;
+  summary: any;
+}
+
+// === NUEVAS INTERFACES PARA BÚSQUEDA GLOBAL ===
+export interface DocumentMatch {
+  pdf_id: string;
+  filename?: string;
+  total_matches: number;
+  results: SearchResult[];
+  score: number;
+}
+
+export interface GlobalSearchResponse {
+  term: string;
+  total_documents_with_matches: number;
+  total_matches: number;
+  execution_time: number;
+  documents: DocumentMatch[];
 }
 
 @Injectable({
@@ -94,11 +137,33 @@ export class PdfService {
     return this.http.get<PDFInfo>(`${this.apiUrl}/${pdfId}/info`);
   }
 
-  listPdfs(): Observable<{ count: number; pdfs: PDFListItem[] }> {
-    return this.http.get<{ count: number; pdfs: PDFListItem[] }>(`${this.apiUrl}/list`);
+  listPdfs(): Observable<PDFListResponse> {
+    return this.http.get<PDFListResponse>(`${this.apiUrl}/list`);
   }
 
   deletePdf(pdfId: string): Observable<any> {
     return this.http.delete(`${this.apiUrl}/${pdfId}`);
+  }
+
+  // ======================
+  // NUEVO: Búsqueda global en todos los documentos
+  // ======================
+  globalSearch(
+    term: string,
+    caseSensitive: boolean = false,
+    contextChars: number = 100,
+    maxDocuments: number = 50
+  ): Observable<GlobalSearchResponse> {
+    let params = new HttpParams()
+      .set('term', term)
+      .set('case_sensitive', caseSensitive.toString())
+      .set('context_chars', contextChars.toString())
+      .set('max_documents', maxDocuments.toString());
+
+    return this.http.post<GlobalSearchResponse>(
+      `${this.apiUrl}/global-search`,
+      {},  // body vacío
+      { params }
+    );
   }
 }
