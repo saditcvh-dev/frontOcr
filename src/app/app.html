@@ -7,7 +7,8 @@
         <div class="flex items-center space-x-3">
           <div class="w-12 h-12 bg-[#DDC9A3] rounded-lg flex items-center justify-center">
             <svg class="w-7 h-7 text-[#691B31]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875C16.5 4.253 17.004 3.75 17.625 3.75h2.25c.621 0 1.125.504 1.125 1.125v3.75" />
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875C16.5 4.253 17.004 3.75 17.625 3.75h2.25c.621 0 1.125.504 1.125 1.125v3.75" />
             </svg>
           </div>
           <div>
@@ -19,46 +20,46 @@
 
       <!-- Navigation Menu -->
       <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
-        <button (click)="activeTab = 'upload'" 
-          [class]="activeTab === 'upload' 
+        <button (click)="activeTab = 'upload'" [class]="activeTab === 'upload' 
             ? 'bg-[#DDC9A3] text-[#691B31] shadow-lg' 
-            : 'text-white hover:bg-white/10'" 
+            : 'text-white hover:bg-white/10'"
           class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all font-medium group">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-8m0 0l-3 3m3-3l3 3M20 16.5a4.5 4.5 0 00-4.5-4.5h-.75A6.75 6.75 0 105.25 18h8.5" />
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 16v-8m0 0l-3 3m3-3l3 3M20 16.5a4.5 4.5 0 00-4.5-4.5h-.75A6.75 6.75 0 105.25 18h8.5" />
           </svg>
           <span>Subir PDF</span>
         </button>
 
-        <button (click)="activeTab = 'search'" 
-          [class]="activeTab === 'search' 
+        <button (click)="activeTab = 'search'" [class]="activeTab === 'search' 
             ? 'bg-[#DDC9A3] text-[#691B31] shadow-lg' 
-            : 'text-white hover:bg-white/10'" 
+            : 'text-white hover:bg-white/10'"
           class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all font-medium group">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
           </svg>
           <span>Buscar en PDFs</span>
         </button>
 
-        <button (click)="activeTab = 'quick'" 
-          [class]="activeTab === 'quick' 
+        <button (click)="activeTab = 'quick'" [class]="activeTab === 'quick' 
             ? 'bg-[#DDC9A3] text-[#691B31] shadow-lg' 
-            : 'text-white hover:bg-white/10'" 
+            : 'text-white hover:bg-white/10'"
           class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all font-medium group">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.042 21.672L13.684 16.6m0 0l-2.51 2.225.569-9.47 5.227 7.917-3.286-.672zm-7.518-.267A8.25 8.25 0 1120.25 10.5M8.288 14.212A5.25 5.25 0 1117.25 10.5" />
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M15.042 21.672L13.684 16.6m0 0l-2.51 2.225.569-9.47 5.227 7.917-3.286-.672zm-7.518-.267A8.25 8.25 0 1120.25 10.5M8.288 14.212A5.25 5.25 0 1117.25 10.5" />
           </svg>
           <span>Búsqueda Rápida</span>
         </button>
 
-        <button (click)="activeTab = 'global'" 
-          [class]="activeTab === 'global' 
+        <button (click)="activeTab = 'global'" [class]="activeTab === 'global' 
             ? 'bg-[#DDC9A3] text-[#691B31] shadow-lg' 
-            : 'text-white hover:bg-white/10'" 
+            : 'text-white hover:bg-white/10'"
           class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all font-medium group">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
           </svg>
           <span>Búsqueda Global</span>
         </button>
@@ -117,10 +118,11 @@
             <span *ngIf="activeTab === 'global'">Busca en todos los documentos simultáneamente</span>
           </p>
         </div>
-        <button (click)="loadPdfsList()" 
+        <button (click)="loadPdfsList()"
           class="px-4 py-2 bg-[#DDC9A3] text-[#691B31] rounded-lg hover:bg-[#BC955B] transition-colors flex items-center space-x-2 font-medium shadow-sm">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
           </svg>
           <span>Actualizar</span>
         </button>
@@ -128,9 +130,10 @@
     </header>
 
     <!-- Main Content Area -->
+    <!-- Main Content Area -->
     <main class="flex-1 p-8 overflow-y-auto bg-gray-50">
       <div class="max-w-7xl mx-auto">
-        
+
         <!-- UPLOAD SECTION -->
         <section *ngIf="activeTab === 'upload'" class="space-y-6">
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -139,7 +142,8 @@
               <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-200">
                 <h3 class="text-lg font-bold text-[#691B31] mb-6 flex items-center">
                   <div class="w-8 h-8 bg-[#DDC9A3] rounded-lg flex items-center justify-center mr-3">
-                    <svg class="w-5 h-5 text-[#691B31]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <svg class="w-5 h-5 text-[#691B31]" fill="none" stroke="currentColor" stroke-width="2"
+                      viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-8m0 0l-3 3m3-3l3 3" />
                     </svg>
                   </div>
@@ -152,8 +156,10 @@
                   (click)="fileInput.click()">
                   <input #fileInput type="file" accept=".pdf" class="hidden" (change)="onFileSelected($event)" />
                   <div class="text-[#691B31] mb-4 group-hover:scale-110 transition-transform">
-                    <svg class="w-20 h-20 mx-auto" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-8m0 0l-3 3m3-3l3 3M20 16.5a4.5 4.5 0 00-4.5-4.5h-.75A6.75 6.75 0 105.25 18h8.5" />
+                    <svg class="w-20 h-20 mx-auto" fill="none" stroke="currentColor" stroke-width="1.5"
+                      viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 16v-8m0 0l-3 3m3-3l3 3M20 16.5a4.5 4.5 0 00-4.5-4.5h-.75A6.75 6.75 0 105.25 18h8.5" />
                     </svg>
                   </div>
                   <p class="text-gray-900 mb-2 font-semibold text-lg">
@@ -164,12 +170,15 @@
                   </p>
                 </div>
 
-                <div *ngIf="selectedFile" class="mt-6 p-5 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200">
+                <div *ngIf="selectedFile"
+                  class="mt-6 p-5 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200">
                   <div class="flex items-center justify-between">
                     <div class="flex items-center space-x-4">
                       <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center">
-                        <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" stroke-width="2"
+                          viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                       </div>
                       <div>
@@ -184,12 +193,16 @@
                 </div>
 
                 <!-- OCR Option -->
-                <div class="mt-6 p-5 bg-gradient-to-r from-[#691B31]/5 to-[#A02142]/5 rounded-xl border border-[#691B31]/20">
+                <div
+                  class="mt-6 p-5 bg-gradient-to-r from-[#691B31]/5 to-[#A02142]/5 rounded-xl border border-[#691B31]/20">
                   <label class="flex items-center space-x-4 cursor-pointer">
                     <div class="relative">
                       <input type="checkbox" [(ngModel)]="useOcr" class="sr-only peer" />
-                      <div class="w-12 h-7 bg-gray-300 rounded-full peer peer-checked:bg-[#691B31] transition-colors"></div>
-                      <div class="absolute left-1 top-1 w-5 h-5 bg-white rounded-full shadow transition-transform peer-checked:translate-x-5"></div>
+                      <div class="w-12 h-7 bg-gray-300 rounded-full peer peer-checked:bg-[#691B31] transition-colors">
+                      </div>
+                      <div
+                        class="absolute left-1 top-1 w-5 h-5 bg-white rounded-full shadow transition-transform peer-checked:translate-x-5">
+                      </div>
                     </div>
                     <div class="flex-1">
                       <span class="text-gray-900 font-semibold">Usar OCR para extracción de texto</span>
@@ -200,32 +213,128 @@
                   </label>
                 </div>
 
-                <!-- Upload Button -->
+                <!-- PDF Searchable Option (NUEVO) - Modificado por: Nico -->
+                <!-- Cambio: Agregada opción para generar PDF searchable con OCRmyPDF -->
+                <!-- Motivo: Permitir a usuarios crear versiones de PDF con texto incrustado para mejor usabilidad -->
+                <div
+                  class="mt-4 p-5 bg-gradient-to-r from-[#1B3A69]/5 to-[#2142A0]/5 rounded-xl border border-[#1B3A69]/20"
+                  [class.opacity-50]="!useOcr">
+                  <label class="flex items-center space-x-4 cursor-pointer" [class.cursor-not-allowed]="!useOcr">
+                    <div class="relative">
+                      <input type="checkbox" [(ngModel)]="generateSearchablePdf" [disabled]="!useOcr"
+                        class="sr-only peer" />
+                      <div class="w-12 h-7 bg-gray-300 rounded-full peer peer-checked:bg-[#1B3A69] transition-colors"
+                        [class.bg-gray-200]="!useOcr"></div>
+                      <div
+                        class="absolute left-1 top-1 w-5 h-5 bg-white rounded-full shadow transition-transform peer-checked:translate-x-5">
+                      </div>
+                    </div>
+                    <div class="flex-1">
+                      <span class="text-gray-900 font-semibold" [class.text-gray-400]="!useOcr">
+                        Generar PDF searchable con OCRmyPDF
+                      </span>
+                      <p class="text-sm text-gray-600 mt-1" [class.text-gray-400]="!useOcr">
+                        Crea una versión del PDF con texto incrustado (seleccionable, buscable y copiable).
+                      </p>
+
+                      <!-- Información adicional cuando está activado -->
+                      <div *ngIf="generateSearchablePdf && useOcr"
+                        class="mt-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                        <p class="text-sm text-blue-800 font-medium mb-2">Procesamiento especial activado:</p>
+                        <ul class="text-xs text-blue-700 space-y-1">
+                          <li class="flex items-start">
+                            <svg class="w-3 h-3 mt-0.5 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                              <path fill-rule="evenodd"
+                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                clip-rule="evenodd" />
+                            </svg>
+                            Se utilizará OCRmyPDF para procesamiento profesional
+                          </li>
+                          <li class="flex items-start">
+                            <svg class="w-3 h-3 mt-0.5 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                              <path fill-rule="evenodd"
+                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                clip-rule="evenodd" />
+                            </svg>
+                            Podrás descargar el PDF mejorado desde el panel
+                          </li>
+                          <li class="flex items-start">
+                            <svg class="w-3 h-3 mt-0.5 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                              <path fill-rule="evenodd"
+                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                clip-rule="evenodd" />
+                            </svg>
+                            Texto seleccionable en cualquier lector de PDF
+                          </li>
+                        </ul>
+                      </div>
+
+                      <!-- Mensaje de advertencia si OCR no está activado -->
+                      <div *ngIf="generateSearchablePdf && !useOcr"
+                        class="mt-3 p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                        <p class="text-sm text-yellow-800">
+                          <svg class="w-4 h-4 inline mr-1 mb-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                              d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                              clip-rule="evenodd" />
+                          </svg>
+                          Para generar un PDF searchable, debes activar primero la opción "Usar OCR"
+                        </p>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+
+                <!-- Upload Button - Modificado por: Nico -->
+                <!-- Cambio: Texto dinámico según opciones seleccionadas -->
+                <!-- Motivo: Reflejar claramente qué tipo de procesamiento se realizará -->
                 <button (click)="uploadFile()" [disabled]="!selectedFile || isUploading()"
                   class="w-full mt-6 py-4 bg-gradient-to-r from-[#691B31] to-[#A02142] text-white font-bold rounded-xl transition-all hover:shadow-xl disabled:from-gray-300 disabled:to-gray-400 disabled:cursor-not-allowed flex items-center justify-center shadow-lg">
                   <span *ngIf="!isUploading()" class="flex items-center space-x-2">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                     </svg>
-                    <span>Subir y procesar PDF</span>
+                    <span>
+                      {{
+                      generateSearchablePdf && useOcr
+                      ? 'Subir y generar PDF searchable'
+                      : useOcr
+                      ? 'Subir y extraer texto con OCR'
+                      : 'Subir y procesar PDF'
+                      }}
+                    </span>
                   </span>
                   <span *ngIf="isUploading()" class="flex items-center space-x-3">
                     <div class="w-5 h-5 border-3 border-white border-t-transparent rounded-full animate-spin"></div>
-                    <span>Procesando...</span>
+                    <span>
+                      {{
+                      generateSearchablePdf && useOcr
+                      ? 'Generando PDF searchable...'
+                      : 'Procesando...'
+                      }}
+                    </span>
                   </span>
                 </button>
 
-                <!-- Upload Status -->
+                <!-- Upload Status - Modificado por: Nico -->
+                <!-- Cambio: Mensaje dinámico según tipo de procesamiento -->
+                <!-- Motivo: Informar adecuadamente al usuario sobre el estado del procesamiento -->
                 <div *ngIf="isUploading()" class="mt-6 p-4 bg-blue-50 rounded-xl border border-blue-200">
                   <div class="flex items-center justify-between text-sm mb-3">
                     <span class="text-gray-700 font-medium">Estado del procesamiento:</span>
                     <span class="font-semibold text-[#691B31]">En progreso</span>
                   </div>
                   <div class="w-full bg-gray-200 rounded-full h-3">
-                    <div class="bg-gradient-to-r from-[#691B31] to-[#A02142] h-3 rounded-full animate-pulse" style="width: 70%"></div>
+                    <div class="bg-gradient-to-r from-[#691B31] to-[#A02142] h-3 rounded-full animate-pulse"
+                      style="width: 70%"></div>
                   </div>
                   <p class="text-xs text-gray-600 text-center mt-3">
-                    El archivo aparecerá en la lista cuando termine el procesamiento.
+                    {{
+                    generateSearchablePdf && useOcr
+                    ? 'Generando PDF searchable con OCRmyPDF...'
+                    : 'El archivo aparecerá en la lista cuando termine el procesamiento.'
+                    }}
                   </p>
                 </div>
               </div>
@@ -235,45 +344,64 @@
             <div class="lg:col-span-1">
               <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-200 sticky top-6">
                 <h3 class="text-lg font-bold text-[#691B31] mb-4 flex items-center">
-                  <svg class="w-5 h-5 mr-2 text-[#691B31]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  <svg class="w-5 h-5 mr-2 text-[#691B31]" fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                   Procesos Recientes
                 </h3>
-                
+
                 <div *ngIf="recentUploads.length === 0" class="text-center py-8">
                   <div class="w-16 h-16 mx-auto mb-3 bg-gray-100 rounded-full flex items-center justify-center">
-                    <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.5"
+                      viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                   </div>
                   <p class="text-sm text-gray-500">No hay procesos recientes</p>
                 </div>
 
                 <div *ngIf="recentUploads.length > 0" class="space-y-3 max-h-96 overflow-y-auto">
-                  <div *ngFor="let upload of recentUploads" 
-                    class="p-3 border border-gray-200 rounded-lg">
+                  <div *ngFor="let upload of recentUploads" class="p-3 border border-gray-200 rounded-lg">
                     <div class="flex items-center justify-between mb-2">
-                      <p class="text-sm font-medium text-gray-900 truncate flex-1">{{ upload.filename }}</p>
-                      <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ml-2"
+                      <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-gray-900 truncate">{{ upload.filename }}</p>
+                        <!-- Indicador de PDF searchable - Modificado por: Nico -->
+                        <!-- Cambio: Agregado indicador visual para PDFs searchable -->
+                        <!-- Motivo: Identificar fácilmente qué PDFs tienen versión mejorada -->
+                        <div *ngIf="upload.notes && upload.notes.includes('searchable')" class="flex items-center mt-1">
+                          <span
+                            class="inline-flex items-center px-1.5 py-0.5 text-xs font-medium bg-blue-100 text-blue-800 rounded">
+                            <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                              <path fill-rule="evenodd"
+                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                clip-rule="evenodd" />
+                            </svg>
+                            PDF Searchable
+                          </span>
+                        </div>
+                      </div>
+                      <span
+                        class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ml-2 flex-shrink-0"
                         [ngClass]="{
-                          'bg-green-100 text-green-800': upload.status === 'completed',
-                          'bg-yellow-100 text-yellow-800': upload.status === 'processing',
-                          'bg-blue-100 text-blue-800': upload.status === 'uploading',
-                          'bg-red-100 text-red-800': upload.status === 'failed'
-                        }">
-                        {{ upload.status === 'uploading' ? 'Subiendo' : upload.status === 'processing' ? 'Procesando' : upload.status === 'completed' ? 'Completado' : 'Error' }}
+                      'bg-green-100 text-green-800': upload.status === 'completed',
+                      'bg-yellow-100 text-yellow-800': upload.status === 'processing',
+                      'bg-blue-100 text-blue-800': upload.status === 'uploading',
+                      'bg-red-100 text-red-800': upload.status === 'failed'
+                    }">
+                        {{ upload.status === 'uploading' ? 'Subiendo' : upload.status === 'processing' ? 'Procesando' :
+                        upload.status === 'completed' ? 'Completado' : 'Error' }}
                       </span>
                     </div>
                     <div class="w-full bg-gray-200 rounded-full h-1.5">
-                      <div class="h-1.5 rounded-full transition-all duration-300"
-                        [ngClass]="{
-                          'bg-green-500': upload.status === 'completed',
-                          'bg-yellow-500': upload.status === 'processing',
-                          'bg-blue-500': upload.status === 'uploading',
-                          'bg-red-500': upload.status === 'failed'
-                        }"
-                        [style.width.%]="upload.progress"></div>
+                      <div class="h-1.5 rounded-full transition-all duration-300" [ngClass]="{
+                      'bg-green-500': upload.status === 'completed',
+                      'bg-yellow-500': upload.status === 'processing',
+                      'bg-blue-500': upload.status === 'uploading',
+                      'bg-red-500': upload.status === 'failed'
+                    }" [style.width.%]="upload.progress"></div>
                     </div>
                   </div>
                 </div>
@@ -290,8 +418,10 @@
               <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-200">
                 <h3 class="text-lg font-bold text-[#691B31] mb-4 flex items-center">
                   <div class="w-8 h-8 bg-[#DDC9A3] rounded-lg flex items-center justify-center mr-3">
-                    <svg class="w-5 h-5 text-[#691B31]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375" />
+                    <svg class="w-5 h-5 text-[#691B31]" fill="none" stroke="currentColor" stroke-width="2"
+                      viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375" />
                     </svg>
                   </div>
                   Seleccionar PDF
@@ -313,17 +443,20 @@
                 </div>
 
                 <!-- PDF Info -->
-                <div *ngIf="selectedPdfInfo" class="p-4 bg-gradient-to-br from-[#691B31]/5 to-[#A02142]/5 rounded-xl border border-[#691B31]/20">
+                <div *ngIf="selectedPdfInfo"
+                  class="p-4 bg-gradient-to-br from-[#691B31]/5 to-[#A02142]/5 rounded-xl border border-[#691B31]/20">
                   <h4 class="font-bold text-[#691B31] mb-3 flex items-center">
                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
                     </svg>
                     Información
                   </h4>
                   <div class="space-y-2 text-sm">
                     <div class="flex justify-between">
                       <span class="text-gray-600">Subido:</span>
-                      <span class="font-semibold text-gray-900">{{ formatDate(selectedPdfInfo.upload_date.toString()) }}</span>
+                      <span class="font-semibold text-gray-900">{{ formatDate(selectedPdfInfo.upload_date.toString())
+                        }}</span>
                     </div>
                     <div class="flex justify-between">
                       <span class="text-gray-600">Tamaño:</span>
@@ -331,7 +464,8 @@
                     </div>
                     <div class="flex justify-between">
                       <span class="text-gray-600">Texto extraído:</span>
-                      <span class="font-semibold" [class]="selectedPdfInfo.has_text ? 'text-green-600' : 'text-yellow-600'">
+                      <span class="font-semibold"
+                        [class]="selectedPdfInfo.has_text ? 'text-green-600' : 'text-yellow-600'">
                         {{ selectedPdfInfo.has_text ? 'Disponible' : 'No disponible' }}
                       </span>
                     </div>
@@ -361,7 +495,8 @@
                       class="w-full p-4 pl-12 border-2 border-[#DDC9A3] rounded-xl focus:ring-2 focus:ring-[#691B31] focus:border-transparent" />
                     <div class="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#691B31]">
                       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
                       </svg>
                     </div>
                   </div>
@@ -370,8 +505,11 @@
                     <label class="flex items-center space-x-3 cursor-pointer">
                       <div class="relative">
                         <input type="checkbox" [(ngModel)]="caseSensitive" class="sr-only peer" />
-                        <div class="w-11 h-6 bg-gray-300 rounded-full peer peer-checked:bg-[#691B31] transition-colors"></div>
-                        <div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></div>
+                        <div class="w-11 h-6 bg-gray-300 rounded-full peer peer-checked:bg-[#691B31] transition-colors">
+                        </div>
+                        <div
+                          class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5">
+                        </div>
                       </div>
                       <span class="text-gray-700 font-medium">Coincidir mayúsculas/minúsculas</span>
                     </label>
@@ -410,7 +548,8 @@
                     <div *ngFor="let result of searchResults.results; let i = index"
                       class="p-4 bg-gradient-to-r from-gray-50 to-white border-2 border-[#DDC9A3] rounded-xl hover:border-[#691B31] transition-all">
                       <div class="flex justify-between items-start mb-3">
-                        <span class="inline-flex items-center px-3 py-1 text-xs font-bold bg-[#DDC9A3] text-[#691B31] rounded-full">
+                        <span
+                          class="inline-flex items-center px-3 py-1 text-xs font-bold bg-[#DDC9A3] text-[#691B31] rounded-full">
                           Página {{ result.page }}
                           <span class="ml-2 bg-[#691B31] text-white text-xs px-2 py-0.5 rounded-full">
                             {{ i + 1 }}
@@ -421,15 +560,18 @@
                         </span>
                       </div>
                       <p class="text-gray-800 leading-relaxed">
-                        ...<span class="bg-yellow-200 px-1.5 py-0.5 rounded font-semibold">{{ result.context }}</span>...
+                        ...<span class="bg-yellow-200 px-1.5 py-0.5 rounded font-semibold">{{ result.context
+                          }}</span>...
                       </p>
                     </div>
                   </div>
 
                   <div *ngIf="searchResults.total_matches === 0" class="text-center py-12">
                     <div class="w-20 h-20 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
-                      <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" />
+                      <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.5"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" />
                       </svg>
                     </div>
                     <p class="text-gray-600 font-medium">No se encontraron coincidencias</p>
@@ -446,13 +588,15 @@
           <div class="max-w-4xl mx-auto space-y-6">
             <!-- File Upload -->
             <div class="bg-white rounded-2xl shadow-lg p-8 border-2 border-dashed border-[#DDC9A3]">
-              <div
-                class="rounded-xl p-12 text-center transition-all hover:bg-gray-50 cursor-pointer group"
+              <div class="rounded-xl p-12 text-center transition-all hover:bg-gray-50 cursor-pointer group"
                 (click)="quickFileInput.click()">
-                <input #quickFileInput type="file" accept=".pdf" class="hidden" (change)="onQuickFileSelected($event)" />
+                <input #quickFileInput type="file" accept=".pdf" class="hidden"
+                  (change)="onQuickFileSelected($event)" />
                 <div class="text-[#691B31] mb-4 group-hover:scale-110 transition-transform">
-                  <svg class="w-24 h-24 mx-auto" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-8m0 0l-3 3m3-3l3 3M20 16.5a4.5 4.5 0 00-4.5-4.5h-.75A6.75 6.75 0 105.25 18h8.5" />
+                  <svg class="w-24 h-24 mx-auto" fill="none" stroke="currentColor" stroke-width="1.5"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M12 16v-8m0 0l-3 3m3-3l3 3M20 16.5a4.5 4.5 0 00-4.5-4.5h-.75A6.75 6.75 0 105.25 18h8.5" />
                   </svg>
                 </div>
                 <h3 class="text-xl font-bold text-gray-900 mb-2">
@@ -472,7 +616,8 @@
                     class="w-full p-4 pl-12 border-2 border-[#DDC9A3] rounded-xl focus:ring-2 focus:ring-[#691B31] focus:border-transparent text-lg" />
                   <div class="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#691B31]">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
                     </svg>
                   </div>
                 </div>
@@ -481,13 +626,17 @@
                   <label class="flex items-center space-x-3 cursor-pointer">
                     <div class="relative">
                       <input type="checkbox" [(ngModel)]="quickUseOcr" class="sr-only peer" />
-                      <div class="w-11 h-6 bg-gray-300 rounded-full peer peer-checked:bg-[#691B31] transition-colors"></div>
-                      <div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></div>
+                      <div class="w-11 h-6 bg-gray-300 rounded-full peer peer-checked:bg-[#691B31] transition-colors">
+                      </div>
+                      <div
+                        class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5">
+                      </div>
                     </div>
                     <span class="text-gray-700 font-medium">Usar OCR para texto en imágenes</span>
                   </label>
 
-                  <button (click)="quickSearch()" [disabled]="!quickSearchFile || !quickSearchTerm.trim() || isQuickSearching()"
+                  <button (click)="quickSearch()"
+                    [disabled]="!quickSearchFile || !quickSearchTerm.trim() || isQuickSearching()"
                     class="px-8 py-3 bg-gradient-to-r from-[#691B31] to-[#A02142] text-white font-bold rounded-xl hover:shadow-xl disabled:from-gray-300 disabled:to-gray-400 disabled:cursor-not-allowed flex items-center space-x-2">
                     <span *ngIf="!isQuickSearching()">Buscar</span>
                     <span *ngIf="isQuickSearching()" class="flex items-center space-x-2">
@@ -500,7 +649,8 @@
             </div>
 
             <!-- Quick Search Results -->
-            <div *ngIf="quickSearchResults" class="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
+            <div *ngIf="quickSearchResults"
+              class="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
               <div class="bg-gradient-to-r from-green-600 to-emerald-600 p-5">
                 <div class="flex justify-between items-center">
                   <h4 class="font-bold text-white text-lg">
@@ -522,7 +672,8 @@
                   <div *ngFor="let result of quickSearchResults.results"
                     class="p-4 bg-gradient-to-r from-green-50 to-white border-2 border-green-200 rounded-xl hover:border-green-400 transition-all">
                     <div class="mb-3">
-                      <span class="inline-flex items-center px-3 py-1 text-xs font-bold bg-green-100 text-green-800 rounded-full">
+                      <span
+                        class="inline-flex items-center px-3 py-1 text-xs font-bold bg-green-100 text-green-800 rounded-full">
                         Página {{ result.page }}
                       </span>
                     </div>
@@ -534,8 +685,10 @@
 
                 <div *ngIf="quickSearchResults.total_matches === 0" class="text-center py-12">
                   <div class="w-20 h-20 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
-                    <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" />
+                    <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.5"
+                      viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" />
                     </svg>
                   </div>
                   <p class="text-gray-600 font-medium">No se encontraron coincidencias</p>
@@ -561,7 +714,8 @@
                       class="w-full p-4 pl-12 border-2 border-[#DDC9A3] rounded-xl focus:ring-2 focus:ring-[#691B31] focus:border-transparent text-lg" />
                     <div class="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#691B31]">
                       <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
                       </svg>
                     </div>
                   </div>
@@ -571,14 +725,16 @@
                   <label class="flex items-center space-x-2 cursor-pointer">
                     <div class="relative">
                       <input type="checkbox" [(ngModel)]="globalCaseSensitive" class="sr-only peer" />
-                      <div class="w-11 h-6 bg-gray-300 rounded-full peer peer-checked:bg-[#691B31] transition-colors"></div>
-                      <div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></div>
+                      <div class="w-11 h-6 bg-gray-300 rounded-full peer peer-checked:bg-[#691B31] transition-colors">
+                      </div>
+                      <div
+                        class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5">
+                      </div>
                     </div>
                     <span class="text-sm text-gray-700 font-medium">Coincidir mayúsculas</span>
                   </label>
 
-                  <button (click)="performGlobalSearch()"
-                    [disabled]="!globalSearchTerm.trim() || isGlobalSearching()"
+                  <button (click)="performGlobalSearch()" [disabled]="!globalSearchTerm.trim() || isGlobalSearching()"
                     class="w-full py-3 bg-gradient-to-r from-[#691B31] to-[#A02142] text-white font-bold rounded-xl hover:shadow-xl disabled:from-gray-300 disabled:to-gray-400 flex items-center justify-center space-x-2">
                     <span *ngIf="!isGlobalSearching()">Buscar en todos</span>
                     <span *ngIf="isGlobalSearching()" class="flex items-center space-x-2">
@@ -604,10 +760,13 @@
                 </div>
               </div>
 
-              <div *ngIf="globalSearchResults.documents.length === 0" class="text-center py-16 bg-white rounded-2xl shadow-lg">
+              <div *ngIf="globalSearchResults.documents.length === 0"
+                class="text-center py-16 bg-white rounded-2xl shadow-lg">
                 <div class="w-24 h-24 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
-                  <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5m6 4.125l2.25 2.25m0 0l2.25 2.25M12 13.875l2.25-2.25M12 13.875l-2.25 2.25M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+                  <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.5"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5m6 4.125l2.25 2.25m0 0l2.25 2.25M12 13.875l2.25-2.25M12 13.875l-2.25 2.25M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
                   </svg>
                 </div>
                 <p class="text-gray-700 font-semibold text-lg">No se encontraron coincidencias en ningún documento.</p>
@@ -615,9 +774,10 @@
               </div>
 
               <div *ngIf="globalSearchResults.documents.length > 0" class="space-y-5">
-                <div *ngFor="let doc of globalSearchResults.documents" 
+                <div *ngFor="let doc of globalSearchResults.documents"
                   class="bg-white border-2 border-[#DDC9A3] rounded-2xl overflow-hidden hover:shadow-2xl hover:border-[#691B31] transition-all">
-                  <div class="bg-gradient-to-r from-[#691B31] to-[#A02142] text-white p-6 flex justify-between items-center cursor-pointer hover:from-[#A02142] hover:to-[#691B31] transition-all"
+                  <div
+                    class="bg-gradient-to-r from-[#691B31] to-[#A02142] text-white p-6 flex justify-between items-center cursor-pointer hover:from-[#A02142] hover:to-[#691B31] transition-all"
                     (click)="goToDocumentSearch(doc.pdf_id, doc.filename || doc.pdf_id)">
                     <div>
                       <h4 class="font-bold text-xl mb-2">{{ doc.filename || doc.pdf_id }}</h4>
@@ -630,7 +790,8 @@
                         </span>
                       </div>
                     </div>
-                    <span class="inline-flex items-center px-5 py-3 bg-white text-[#691B31] font-bold rounded-xl hover:bg-[#DDC9A3] transition-all">
+                    <span
+                      class="inline-flex items-center px-5 py-3 bg-white text-[#691B31] font-bold rounded-xl hover:bg-[#DDC9A3] transition-all">
                       <span>Ver documento</span>
                       <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
@@ -640,17 +801,20 @@
 
                   <div class="p-6 bg-gray-50 max-h-72 overflow-y-auto">
                     <div class="space-y-3">
-                      <div *ngFor="let result of doc.results.slice(0, 5)" 
+                      <div *ngFor="let result of doc.results.slice(0, 5)"
                         class="p-4 bg-white border-2 border-[#DDC9A3] rounded-xl hover:border-[#691B31] transition-all">
-                        <span class="inline-flex items-center px-3 py-1 text-xs font-bold bg-[#DDC9A3] text-[#691B31] rounded-full mr-3">
+                        <span
+                          class="inline-flex items-center px-3 py-1 text-xs font-bold bg-[#DDC9A3] text-[#691B31] rounded-full mr-3">
                           Página {{ result.page }}
                         </span>
                         <span class="text-gray-800">
-                          ...<span class="bg-yellow-200 px-1.5 py-0.5 rounded font-semibold">{{ result.context }}</span>...
+                          ...<span class="bg-yellow-200 px-1.5 py-0.5 rounded font-semibold">{{ result.context
+                            }}</span>...
                         </span>
                       </div>
                       <div *ngIf="doc.results.length > 5" class="text-center text-sm text-gray-600 pt-3">
-                        <span class="inline-flex items-center px-4 py-2 bg-[#DDC9A3] text-[#691B31] rounded-full font-semibold">
+                        <span
+                          class="inline-flex items-center px-4 py-2 bg-[#DDC9A3] text-[#691B31] rounded-full font-semibold">
                           ... y {{ doc.results.length - 5 }} coincidencias más
                         </span>
                       </div>
@@ -667,8 +831,10 @@
           <div class="flex items-center justify-between mb-6">
             <h3 class="text-xl font-bold text-[#691B31] flex items-center">
               <div class="w-10 h-10 bg-[#DDC9A3] rounded-lg flex items-center justify-center mr-3">
-                <svg class="w-6 h-6 text-[#691B31]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5" />
+                <svg class="w-6 h-6 text-[#691B31]" fill="none" stroke="currentColor" stroke-width="2"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5" />
                 </svg>
               </div>
               PDFs Almacenados ({{ totalPdfsCount }})
@@ -677,7 +843,8 @@
 
           <div *ngIf="pdfsList.length === 0" class="text-center py-16">
             <div class="w-24 h-24 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
-              <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.5"
+                viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5" />
               </svg>
             </div>
@@ -689,8 +856,7 @@
             <div *ngFor="let pdf of pdfsList"
               class="group border-2 border-[#DDC9A3] rounded-xl p-5 hover:border-[#691B31] hover:shadow-lg transition-all cursor-pointer bg-gradient-to-br from-white to-gray-50"
               [class.border-green-300]="pdf.status === 'completed'"
-              [class.border-yellow-300]="pdf.status === 'processing'"
-              [class.border-red-300]="pdf.status === 'failed'"
+              [class.border-yellow-300]="pdf.status === 'processing'" [class.border-red-300]="pdf.status === 'failed'"
               (click)="selectedPdfId = pdf.id; activeTab = 'search'">
               <div class="flex justify-between items-start mb-3">
                 <div class="flex-1 min-w-0">
@@ -702,29 +868,28 @@
               </div>
 
               <div class="flex items-center justify-between mb-3">
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold"
-                  [ngClass]="{
-                    'bg-green-100 text-green-800': pdf.status === 'completed',
-                    'bg-yellow-100 text-yellow-800': pdf.status === 'processing',
-                    'bg-blue-100 text-blue-800': pdf.status === 'pending',
-                    'bg-red-100 text-red-800': pdf.status === 'failed'
-                  }">
-                  {{ pdf.status === 'completed' ? 'Completado' : pdf.status === 'processing' ? 'Procesando' : pdf.status === 'pending' ? 'Pendiente' : 'Error' }}
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold" [ngClass]="{
+                'bg-green-100 text-green-800': pdf.status === 'completed',
+                'bg-yellow-100 text-yellow-800': pdf.status === 'processing',
+                'bg-blue-100 text-blue-800': pdf.status === 'pending',
+                'bg-red-100 text-red-800': pdf.status === 'failed'
+              }">
+                  {{ pdf.status === 'completed' ? 'Completado' : pdf.status === 'processing' ? 'Procesando' : pdf.status
+                  === 'pending' ? 'Pendiente' : 'Error' }}
                 </span>
-                <span *ngIf="pdf.used_ocr" class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
+                <span *ngIf="pdf.used_ocr"
+                  class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
                   OCR
                 </span>
               </div>
 
               <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
-                <div class="h-2 rounded-full transition-all"
-                  [ngClass]="{
-                    'bg-green-500': pdf.status === 'completed',
-                    'bg-yellow-500': pdf.status === 'processing',
-                    'bg-blue-500': pdf.status === 'pending',
-                    'bg-red-500': pdf.status === 'failed'
-                  }"
-                  [style.width.%]="pdf.progress"></div>
+                <div class="h-2 rounded-full transition-all" [ngClass]="{
+                'bg-green-500': pdf.status === 'completed',
+                'bg-yellow-500': pdf.status === 'processing',
+                'bg-blue-500': pdf.status === 'pending',
+                'bg-red-500': pdf.status === 'failed'
+              }" [style.width.%]="pdf.progress"></div>
               </div>
 
               <div class="flex space-x-2">
@@ -741,7 +906,8 @@
                 <button (click)="$event.stopPropagation(); deletePdf(pdf.id, pdf.filename)"
                   class="px-3 py-2 text-sm bg-red-100 text-red-700 rounded-lg hover:bg-red-200 transition-colors font-medium">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
                   </svg>
                 </button>
               </div>
@@ -755,9 +921,12 @@
 </div>
 
 <!-- Modal para visualizar texto con nuevo diseño -->
-<div *ngIf="showTextModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4" (click)="closeTextModal()">
-  <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col" (click)="$event.stopPropagation()">
-    <div class="bg-gradient-to-r from-[#691B31] to-[#A02142] text-white p-6 rounded-t-2xl flex justify-between items-center">
+<div *ngIf="showTextModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+  (click)="closeTextModal()">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col"
+    (click)="$event.stopPropagation()">
+    <div
+      class="bg-gradient-to-r from-[#691B31] to-[#A02142] text-white p-6 rounded-t-2xl flex justify-between items-center">
       <div>
         <h3 class="text-xl font-bold">Texto Extraído del PDF</h3>
         <p class="text-sm text-white/80 mt-1">{{ selectedPdfFilename() }}</p>
@@ -774,13 +943,16 @@
         <div class="flex items-center justify-between mb-4 pb-4 border-b border-gray-200">
           <div class="flex items-center space-x-4 text-sm text-gray-600">
             <span class="flex items-center space-x-2">
-              <svg class="w-5 h-5 text-[#691B31]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+              <svg class="w-5 h-5 text-[#691B31]" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
               </svg>
               <span class="font-medium">{{ textContentLines }} líneas</span>
             </span>
             <span class="flex items-center space-x-2">
-              <svg class="w-5 h-5 text-[#691B31]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-5 h-5 text-[#691B31]" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12" />
               </svg>
               <span class="font-medium">{{ textContentLength }} caracteres</span>
@@ -792,7 +964,7 @@
     </div>
 
     <div class="p-4 bg-gray-100 rounded-b-2xl flex justify-end">
-      <button (click)="closeTextModal()" 
+      <button (click)="closeTextModal()"
         class="px-6 py-3 bg-gradient-to-r from-[#691B31] to-[#A02142] text-white font-semibold rounded-xl hover:shadow-lg transition-all">
         Cerrar
       </button>

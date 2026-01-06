@@ -2,11 +2,11 @@ import { Component, OnInit, OnDestroy, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NgxSpinnerModule, NgxSpinnerService } from 'ngx-spinner';
-import { 
-  PdfService, 
-  PDFUploadResponse, 
-  SearchResponse, 
-  PDFInfo, 
+import {
+  PdfService,
+  PDFUploadResponse,
+  SearchResponse,
+  PDFInfo,
   PDFListItem,
   SearchResult,
   GlobalSearchResponse,
@@ -16,19 +16,25 @@ import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-root',
-  imports: [ NgxSpinnerModule, CommonModule, FormsModule ],
+  imports: [NgxSpinnerModule, CommonModule, FormsModule],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
 export class App implements OnInit, OnDestroy {
   // Estados para diferentes secciones
   activeTab: 'upload' | 'search' | 'quick' | 'global' = 'upload';
+
   
+  // Modificado por: Nico
+  // Cambio: Agregada variable para controlar generación de PDF searchable
+  // Motivo: Permitir al usuario seleccionar entre extracción simple o PDF mejorado
+  generateSearchablePdf: boolean = false;
+
   // Variables para subida
   selectedFile: File | null = null;
   useOcr: boolean = true;
   uploadResult: PDFUploadResponse | null = null;
-  
+
   // Variables para búsqueda individual
   pdfsList: PDFListItem[] = [];
   selectedPdfId: string = '';
@@ -36,18 +42,18 @@ export class App implements OnInit, OnDestroy {
   caseSensitive: boolean = false;
   searchResults: SearchResponse | null = null;
   selectedPdfInfo: PDFInfo | null = null;
-  
+
   // Variables para búsqueda rápida
   quickSearchFile: File | null = null;
   quickSearchTerm: string = '';
   quickSearchResults: SearchResponse | null = null;
   quickUseOcr: boolean = true;
-  
+
   // Variables para búsqueda global
   globalSearchTerm: string = '';
   globalCaseSensitive: boolean = false;
   globalSearchResults: GlobalSearchResponse | null = null;
-  
+
   // Variables para visualización
   pdfTextContent: string = '';
   showTextModal: boolean = false;
@@ -93,6 +99,8 @@ export class App implements OnInit, OnDestroy {
     status: 'uploading' | 'processing' | 'completed' | 'failed';
     progress: number;
     timestamp: Date;
+    // Modificado por: Nico
+    notes?: string;
   }> = [];
 
   // Polling para actualizar la lista automáticamente
@@ -102,7 +110,7 @@ export class App implements OnInit, OnDestroy {
   constructor(
     private pdfService: PdfService,
     private spinner: NgxSpinnerService
-  ) {}
+  ) { }
 
   ngOnInit() {
     this.loadPdfsList();
@@ -128,9 +136,9 @@ export class App implements OnInit, OnDestroy {
         upload.progress = matchingPdf.progress || 0;
       }
     });
-    
+
     const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000);
-    this.recentUploads = this.recentUploads.filter(upload => 
+    this.recentUploads = this.recentUploads.filter(upload =>
       upload.status !== 'completed' || upload.timestamp > fiveMinutesAgo
     );
   }
@@ -147,7 +155,7 @@ export class App implements OnInit, OnDestroy {
     const file = event.target.files[0];
     if (file && file.type === 'application/pdf') {
       this.selectedFile = file;
-      
+
       const uploadId = `upload-${Date.now()}`;
       this.recentUploads.unshift({
         id: uploadId,
@@ -156,7 +164,7 @@ export class App implements OnInit, OnDestroy {
         progress: 0,
         timestamp: new Date()
       });
-      
+
       Swal.fire({
         icon: 'info',
         title: 'Archivo seleccionado',
@@ -174,33 +182,54 @@ export class App implements OnInit, OnDestroy {
     if (this.selectedFile) {
       this.isUploading.set(true);
       this.loadingMessage.set('Subiendo y procesando PDF...');
-      
+
       const currentUpload = this.recentUploads.find(u => u.filename === this.selectedFile?.name);
       if (currentUpload) {
         currentUpload.status = 'processing';
         currentUpload.progress = 30;
       }
 
-      this.pdfService.uploadPdf(this.selectedFile, this.useOcr)
+      // Modificado por: Nico
+      // Cambio: Agregado parámetro generateSearchablePdf al método uploadPdf
+      // Motivo: Pasar la opción de generación de PDF searchable al backend
+      this.pdfService.uploadPdf(this.selectedFile, this.useOcr, this.generateSearchablePdf)
         .subscribe({
           next: (result) => {
             this.uploadResult = result;
             this.selectedFile = null;
-            
+
             if (currentUpload) {
               currentUpload.id = result.id;
               currentUpload.status = 'processing';
               currentUpload.progress = 70;
+
+              // Modificado por: Nico
+              // Cambio: Agregar información específica para PDFs searchable
+              // Motivo: Mostrar mensajes diferenciados según el tipo de procesamiento
+              if (result.generate_searchable_pdf) {
+                currentUpload.notes = 'Generando PDF searchable con OCRmyPDF...';
+              }
             }
-            
+
+            // Modificado por: Nico
+            // Cambio: Mensaje personalizado según el tipo de procesamiento
+            // Motivo: Informar claramente al usuario qué tipo de procesamiento se está realizando
+            let successMessage = 'El PDF está siendo procesado. El estado se actualizará automáticamente.';
+
+            if (result.generate_searchable_pdf) {
+              successMessage = 'PDF encolado para procesamiento con OCRmyPDF. Se generará una versión searchable con texto incrustado.';
+            } else if (this.useOcr) {
+              successMessage = 'PDF encolado para extracción de texto con OCR. El estado se actualizará automáticamente.';
+            }
+
             Swal.fire({
               icon: 'success',
               title: 'Archivo subido',
-              text: 'El PDF está siendo procesado. El estado se actualizará automáticamente.',
+              text: successMessage,
               timer: 3000,
               showConfirmButton: false
             });
-            
+
             this.loadPdfsList();
             this.isUploading.set(false);
           },
@@ -209,7 +238,7 @@ export class App implements OnInit, OnDestroy {
               currentUpload.status = 'failed';
               currentUpload.progress = 0;
             }
-            
+
             Swal.fire('Error', error.error?.detail || 'Error al subir el PDF', 'error');
             this.isUploading.set(false);
           }
@@ -237,9 +266,9 @@ export class App implements OnInit, OnDestroy {
             used_ocr: (p as any).used_ocr ?? false,
             error: (p as any).error
           } as PDFListItem));
-          
+
           this.pdfsList = updatedList;
-          
+
           this.recentUploads.forEach(upload => {
             const matchingPdf = updatedList.find(p => p.filename === upload.filename);
             if (matchingPdf && matchingPdf.status === 'completed') {
@@ -287,7 +316,7 @@ export class App implements OnInit, OnDestroy {
     }
 
     this.isSearching.set(true);
-    
+
     const selectedPdf = this.pdfsList.find(p => p.id === this.selectedPdfId);
     if (selectedPdf?.status !== 'completed') {
       Swal.fire({
@@ -432,7 +461,7 @@ export class App implements OnInit, OnDestroy {
     }
 
     this.isQuickSearching.set(true);
-    
+
     this.pdfService.quickSearch(this.quickSearchFile, this.quickSearchTerm, this.quickUseOcr)
       .subscribe({
         next: (results) => {
@@ -538,7 +567,7 @@ export class App implements OnInit, OnDestroy {
   getProcessingStatus(): string {
     const processing = this.pdfsList.filter(p => p.status === 'processing').length;
     const pending = this.pdfsList.filter(p => p.status === 'pending').length;
-    
+
     if (processing > 0) return `${processing} en proceso`;
     if (pending > 0) return `${pending} en cola`;
     return 'Todos completados';

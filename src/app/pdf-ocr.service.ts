@@ -9,6 +9,10 @@ export interface PDFUploadResponse {
   pages: number;
   extracted_text_path: string;
   message: string;
+  // Modificado por: Nico
+  // Cambio: Agregado campo 'generate_searchable_pdf' a la interfaz
+  // Motivo: Reflejar si el usuario solicitó generación de PDF searchable
+  generate_searchable_pdf?: boolean;
 }
 
 export interface SearchRequest {
@@ -59,6 +63,11 @@ export interface PDFListItem {
   completed_at?: string | Date;
   extracted_text_path?: string;
   used_ocr?: boolean;
+  // Modificado por: Nico
+  // Cambio: Agregados campos para seguimiento de PDFs searchable
+  // Motivo: Mostrar estado de generación de PDFs con OCRmyPDF
+  generate_searchable_pdf?: boolean;
+  searchable_pdf_path?: string;
   error?: string | null;
 }
 
@@ -99,12 +108,19 @@ export class PdfService {
 
   constructor(private http: HttpClient) { }
 
-  uploadPdf(file: File, useOcr: boolean = true): Observable<PDFUploadResponse> {
+  // Modificado por: Nico
+  // Cambio: Agregado parámetro 'generateSearchablePdf' al método de upload
+  // Motivo: Permitir al frontend solicitar generación de PDFs searchable
+  uploadPdf(
+    file: File, 
+    useOcr: boolean = true,
+    generateSearchablePdf: boolean = false
+  ): Observable<PDFUploadResponse> {
     const formData = new FormData();
     formData.append('file', file);
     
     return this.http.post<PDFUploadResponse>(
-      `${this.apiUrl}/upload?use_ocr=${useOcr}`, 
+      `${this.apiUrl}/upload?use_ocr=${useOcr}&generate_searchable_pdf=${generateSearchablePdf}`, 
       formData
     );
   }
@@ -123,12 +139,20 @@ export class PdfService {
     );
   }
 
-  quickSearch(file: File, term: string, useOcr: boolean = true): Observable<SearchResponse> {
+  // Modificado por: Nico
+  // Cambio: Agregado parámetro opcional 'generateSearchablePdf' a búsqueda rápida
+  // Motivo: Mantener consistencia en todas las operaciones de upload
+  quickSearch(
+    file: File, 
+    term: string, 
+    useOcr: boolean = true,
+    generateSearchablePdf: boolean = false
+  ): Observable<SearchResponse> {
     const formData = new FormData();
     formData.append('file', file);
     
     return this.http.post<SearchResponse>(
-      `${this.apiUrl}/quick-search?search_term=${term}&use_ocr=${useOcr}`, 
+      `${this.apiUrl}/quick-search?search_term=${term}&use_ocr=${useOcr}&generate_searchable_pdf=${generateSearchablePdf}`, 
       formData
     );
   }
@@ -143,6 +167,16 @@ export class PdfService {
 
   deletePdf(pdfId: string): Observable<any> {
     return this.http.delete(`${this.apiUrl}/${pdfId}`);
+  }
+
+  // Nuevo método: Descargar PDF searchable
+  // Agregado por: Nico
+  // Motivo: Proporcionar endpoint específico para descargar PDFs generados con OCRmyPDF
+  downloadSearchablePdf(pdfId: string): Observable<Blob> {
+    return this.http.get(
+      `${this.apiUrl}/${pdfId}/download-searchable`, 
+      { responseType: 'blob' }
+    );
   }
 
   // ======================
